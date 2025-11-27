@@ -1,5 +1,6 @@
 package OOPFundamentals;
 
+
 public class Student {
 	String firstName;
     String lastName;
@@ -15,18 +16,29 @@ public class Student {
 		this.grade = grade;
 		this.year = year;
 	}
+    public Student(String firstName,  int registration,  int year) {
+    	this(firstName,"Por Verificar",registration,60,year);
+	
+	}
+    public Student(String firstName,  int registration) {
+    	
+    	this(firstName,"Por Verificar",registration,60, 1);
+	
+	}
 
 	public void printFullName(){
-        //TODO implement
+        System.out.println(this.firstName + " "+this.lastName );
      }
 
-     public void isApproved(){
-         //TODO implement: should return true if grade >= 60
+     public boolean isApproved(){
+    	 return this.grade >= 60 ? true:false;
      }
 
      public int changeYearIfApproved(){
-         //TODO implement: the student should advance to the next year if he/she grade is >= 60
-         // Make year = year + 1, and print "Congragulations" if the student has been approved
-         return 0;
+    	 if (this.grade >= 60) {
+			this.year++;
+			System.out.println("Congragulations "+this.firstName + " "+this.lastName );
+		}
+         return this.year;
      }
 }
